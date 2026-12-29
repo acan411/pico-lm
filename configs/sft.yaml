@@ -1,0 +1,16 @@
+# 阶段 3：有监督微调（指令 -> 回答）
+# 本文件只放 SFT 专属参数，禁止出现 base.yaml 里的顶层键，共享项（模型大小/设备等）统一去 base.yaml 改。
+data:
+  sft: sft.jsonl
+
+train:
+  init: outputs/pretrain.pt
+  batch_size: 8
+  lr: 2.0e-3
+  steps: 500
+  eval_every: 100
+  grad_clip: 1.0
+  ckpt: outputs/sft.pt
+
+sample_prompt: "问：你是谁？\n答："
+sample_tokens: 40

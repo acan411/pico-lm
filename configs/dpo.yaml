@@ -1,0 +1,17 @@
+# 阶段 4A：DPO 对齐（偏好对直接优化）
+# 本文件只放 DPO 专属参数，禁止出现 base.yaml 里的顶层键，共享项（模型大小/设备等）统一去 base.yaml 改。
+data:
+  dpo: dpo.jsonl
+
+train:
+  init: outputs/sft.pt
+  batch_size: 8
+  lr: 1.5e-4
+  steps: 80
+  beta: 0.1
+  eval_every: 20
+  grad_clip: 1.0
+  ckpt: outputs/dpo.pt
+
+sample_prompt: "问：你能教我写字吗？\n答："
+sample_tokens: 40

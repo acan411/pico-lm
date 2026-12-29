@@ -1,0 +1,14 @@
+[project]
+name = "pico-lm"
+version = "0.1.0"
+description = "极简 LLM 训练全流程：预训练 → SFT → 对齐（DPO / RM+PPO）"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+]
+
+[tool.uv]
+package = false

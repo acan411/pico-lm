@@ -1,0 +1,18 @@
+# 阶段 2：预训练（下一个词预测）
+# 本文件只放预训练专属参数，禁止出现 base.yaml 里的顶层键（seed/device/align/paths/model/generate），
+# 否则加载时会因「配置隔离被破坏」直接报错；共享项统一去 base.yaml 改。
+data:
+  corpus: corpus.txt
+  val_ratio: 0.1
+  block_size: 48
+
+train:
+  batch_size: 16
+  lr: 3.0e-3
+  steps: 120
+  eval_every: 30
+  grad_clip: 1.0
+  ckpt: outputs/pretrain.pt
+
+sample_prompt: "豆豆"
+sample_tokens: 60

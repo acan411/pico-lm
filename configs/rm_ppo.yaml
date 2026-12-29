@@ -1,0 +1,33 @@
+# 阶段 4B：RM + PPO（仅在 base.yaml 的 align 设为 rm_ppo 时生效）
+# 本文件只放 RM/PPO 专属参数，禁止出现 base.yaml 里的顶层键，共享项（模型大小/设备等）统一去 base.yaml 改。
+data:
+  dpo: dpo.jsonl
+  sft: sft.jsonl
+
+rm:
+  init: outputs/sft.pt
+  batch_size: 8
+  lr: 5.0e-4
+  steps: 60
+  eval_every: 30
+  grad_clip: 1.0
+  ckpt: outputs/rm.pt
+
+ppo:
+  init: outputs/sft.pt
+  rm_ckpt: outputs/rm.pt
+  iters: 8
+  prompts_per_iter: 8
+  epochs: 2
+  max_new_tokens: 24
+  temperature: 1.0
+  lr: 1.0e-4
+  clip_eps: 0.2
+  kl_coef: 0.1
+  vf_coef: 0.5
+  entropy_coef: 0.01
+  grad_clip: 1.0
+  ckpt: outputs/ppo.pt
+
+sample_prompt: "问：你能教我写字吗？\n答："
+sample_tokens: 40
